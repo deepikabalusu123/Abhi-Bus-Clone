@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <title>Abhibus Clone</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-right span {
+            margin-left: 20px;
+            color: #444;
+            cursor: pointer;
+        }
+
+        .search-section {
+            background: linear-gradient(135deg, rgba(217, 83, 79, 0.7) 0%, rgba(41, 169, 201, 0.7) 100%), url("https://images.unsplash.com/photo-1521295121783-8a321d551ad2");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            display: flex;
+            text-align: center;
+            padding-bottom: 10px;
+            min-height: 500px;
+            align-items: center;
+        }
+
+        .search-box {
+            max-width: 900px;
+            background: rgba(255, 255, 255, 0.95);
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+
+        .tabs div {
+            cursor: pointer;
+            font-weight: bold;
+            color: #777;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .tabs div:hover {
+            background: #f0f0f0;
+        }
+
+        .tabs .active {
+            color: #d9534f;
+            background: #ffe0e0;
+        }
+
+        .inputs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr) 150px;
+            gap: 15px;
+        }
+
+        input,
+        button {
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            background: #d9534f;
+            color: white;
+            cursor: pointer;
+            border: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: #c9423f;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(217, 83, 79, 0.3);
+        }
+
+        .offers {
+            padding: 40px;
+            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+        }
+
+        .offers h2 {
+            margin-bottom: 20px;
+            color: #d71925;
+        }
+
+        .offer-cards {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+        }
+
+        .card {
+            min-width: 250px;
+            background: linear-gradient(135deg, #ffffff 0%, #f9f9f9 100%);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border-left: 5px solid #d9534f;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .why-section {
+            padding: 60px 40px;
+            background: linear-gradient(180deg, #ffffff 0%, #f0f8fb 100%);
+        }
+
+        .why-section h2 {
+            margin-bottom: 10px;
+            color: #d71925;
+            font-size: 28px;
+        }
+
+        .why-cards {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .why-card {
+            flex: 1;
+            min-width: 200px;
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-top: 4px solid #d9534f;
+        }
+
+        .why-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(217, 83, 79, 0.2);
+        }
+
+        .why-card .icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: #d9534f;
+        }
+
+        .why-card h4 {
+            color: #333;
+            margin: 15px 0 10px 0;
+        }
+
+        .why-card p {
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .rtc-section {
+            padding: 70px 40px;
+            background: linear-gradient(135deg, #f8f8f8 0%, #e8e8e8 100%);
+        }
+
+        .rtc-section h2 {
+            color: #d71925;
+            margin-bottom: 10px;
+        }
+
+        .rtc-cards {
+            display: flex;
+            gap: 25px;
+            margin-top: 40px;
+            padding: 20px;
+            flex-wrap: wrap;
+        }
+
+        .rtc-card {
+            flex: 1;
+            min-width: 200px;
+            max-width: 280px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+        }
+
+        .rtc-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .rtc-card .image {
+            height: 150px;
+            /* Top half */
+            background-size: cover;
+            background-position: center;
+        }
+
+        .rtc-card .content {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .rtc-card .content h3 {
+            color: #d9534f;
+            margin: 10px 0 5px 0;
+        }
+
+        .rtc-card .content p {
+            color: #666;
+            font-size: 14px;
+            margin: 5px 0 15px 0;
+        }
+
+        .rtc-card .content button {
+            background: #d9534f;
+            border: none;
+            padding: 12px 30px;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .rtc-card .content button:hover {
+            background: #c9423f;
+            transform: scale(1.05);
+        }
+
+
+        .about-section {
+            padding: 60px 40px;
+            background: white;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .about-section h1 {
+            color: #d71925;
+            margin-bottom: 20px;
+        }
+
+        .about-section p {
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .footer {
+            background: white;
+            padding: 40px;
+            border-top: 2px solid #d9534f;
+        }
+
+        .footer-tables {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer h3 {
+            margin-bottom: 10px;
+            color: #d9534f;
+        }
+
+        .footer p {
+            color: #555;
+            margin: 6px 0;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .footer p:hover {
+            color: #d9534f;
+        }
+
+        .bottom-bg {
+            background: #a9a9a9;
+            padding: 20px;
+            margin-top: 10px;
+            border-radius: 8px;
+        }
+
+        /* ===========================
+   TABLETS (max-width: 992px)
+   =========================== */
+        @media (max-width: 992px) {
+
+            .navbar {
+                padding: 15px 20px;
+            }
+
+            .nav-right button {
+                padding: 8px 10px;
+                font-size: 13px;
+            }
+
+            .search-box {
+                max-width: 700px;
+                padding: 25px;
+            }
+
+            .inputs {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .inputs button {
+                grid-column: span 2;
+            }
+
+            .offer-cards {
+                gap: 15px;
+            }
+
+            .why-cards,
+            .rtc-cards,
+            .footer-tables {
+                grid-template-columns: 1fr 1fr;
+                display: grid;
+            }
+        }
+
+        /* ===========================
+   PHONES (max-width: 768px)
+   =========================== */
+        @media (max-width: 768px) {
+
+            .navbar {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .nav-right {
+                margin-top: 10px;
+            }
+
+            .nav-right button {
+                margin: 5px 0;
+                width: 100%;
+            }
+
+            .search-section {
+                min-height: 400px;
+                padding: 20px;
+            }
+
+            .search-box {
+                width: 100%;
+                padding: 20px;
+            }
+
+            .tabs {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+
+            .inputs {
+                grid-template-columns: 1fr;
+            }
+
+            .inputs button {
+                width: 100%;
+            }
+
+            .offer-cards {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .card {
+                width: 90%;
+            }
+
+            .why-cards {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .why-card {
+                width: 90%;
+            }
+
+            .rtc-cards {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .rtc-card {
+                width: 90%;
+                max-width: none;
+            }
+
+            .footer-tables {
+                grid-template-columns: 1fr;
+            }
+
+            .bottom-bg p {
+                text-align: center;
+            }
+        }
+
+        /* =================================
+   SMALL PHONES (max-width: 480px)
+   ================================= */
+        @media (max-width: 480px) {
+
+            h2 {
+                font-size: 20px;
+            }
+
+            .navbar h2 {
+                font-size: 28px;
+            }
+
+            .card {
+                min-width: 200px;
+            }
+
+            .why-card .icon {
+                font-size: 40px;
+            }
+
+            .rtc-card .content button {
+                width: 100%;
+            }
+
+            .search-box {
+                padding: 15px;
+            }
+
+            .inputs input {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <h2 style="color:#d71925;font-size:40px">abhibus</h2>
+        <div class="nav-right">
+            <button><i class="fa fa-tag" style="font-size:24px"></i> offers</button>
+            <button><i class="fa fa-ticket" style="font-size:24px"></i> Train Ticket</button>
+            <button><i class='far fa-comment-dots' style='font-size:24px'></i></i> Need Help?</button>
+            <button><i class="fa fa-user-circle-o" style="font-size:24px"></i> Login/Sign Up</button>
+        </div>
+    </div>
+
+    <div class="search-section">
+        <div class="search-box">
+            <div class="tabs">
+                <div class="active"> 🚎 Buses</div>
+                <div> ✈ Flights</div>
+                <div> 🚊 Trains</div>
+                <div> 🏩 Hotels</div>
+            </div>
+
+            <div class="inputs">
+                <input type="text" placeholder="Leaving From">
+                <input type="text" placeholder="Going To">
+                <input type="date">
+                <button>Search</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="offers">
+        <h2>Bus Booking Discount Offers</h2>
+        <div class="offer-cards">
+            <div class="card">🎉 Get 50% OFF on Bus Bookings<br><b>CODE: GRANDSALE</b></div>
+            <div class="card">🏆 Win Scorpio, iPhone, PS5 & More<br><b>CODE: GRANDWIN</b></div>
+            <div class="card">💳 ₹200 OFF with SBI Card<br><b>CODE: SBICARD</b></div>
+            <div class="card">🎊 Get 15% on your 1st booking<br><b>CODE: ABHIFIRST</b></div>
+        </div>
+    </div>
+
+    <div class="why-section">
+        <h2>Why Choose AbhiBus for Bus Ticket Booking?</h2>
+        <p>AbhiBus is India's fastest growing online ticket booking platform.
+            AbhiBus is the official ticketing partner of several SRTC operators
+            and over 6200+ private bus partners covering more than 6,50,000 bus routes.</p>
+
+        <div class="why-cards">
+            <div class="why-card">
+                <div class="icon">🗺️</div>
+                <h4>6,50,000+ Bus Routes</h4>
+                <p>Offering unparalleled choices for your travel needs</p>
+            </div>
+
+            <div class="why-card">
+                <div class="icon">🚌</div>
+                <h4>6200+ Bus Partners</h4>
+                <p>State RTCs + Private operators</p>
+            </div>
+
+            <div class="why-card">
+                <div class="icon">⚡</div>
+                <h4>Fastest Bus Booking</h4>
+                <p>Swift and seamless booking experience</p>
+            </div>
+
+            <div class="why-card">
+                <div class="icon">📞</div>
+                <h4>24/7 Customer Support</h4>
+                <p>Support for all your travel needs</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="rtc-section">
+        <h2>Book Bus Tickets at AbhiBus</h2>
+        <p>From SRTC (State Road Transport Corporation)</p>
+
+        <div class="rtc-cards">
+            <div class="rtc-card apsrtc">
+
+
+                <div class="content">
+                    <h3>APSRTC</h3>
+                    <p>Andhra Pradesh State Road Transport Corporation</p>
+                    <button>Book Now</button>
+                </div>
+            </div>
+
+            <div class="rtc-card tgsrtc">
+                <div class="content">
+                    <h3>TGSRTC</h3>
+                    <p>Telangana State Road Transport Corporation</p>
+                    <button>Book Now</button>
+
+                </div>
+            </div>
+
+            <div class="rtc-card kerala">
+
+                <div class="content">
+                    <h3>Kerala RTC</h3>
+                    <p>Kerala Road Transport Corporation</p>
+                    <button>Book Now</button>
+                </div>
+            </div>
+
+            <div class="rtc-card gsrtc">
+                <div class="content">
+                    <h3>GSRTC</h3>
+                    <p>Gujarat State Road Transport Corporation</p>
+                    <button>Book Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="about-section">
+        <h1>About Abhibus</h1>
+        <p>AbhiBus, over the years, has strived to deliver easy booking solutions to its customers. Our continued
+            efforts have resulted in AbhiBus becoming one of the leading and top-rated bus booking platforms in India
+            for various Bus services. We have a strong presence with a ticket inventory from over 6200 bus partners and
+            650000 route options on our app and website.</p>
+        <p>Founded in the year 2008, AbhiBus is a pioneer in providing end-to-end software and other value-added
+            solutions such as e-ticketing systems, fleet management solutions, vehicle tracking systems, passenger
+            information systems, and logistics management backed by a 24x7 customer support center. The company also
+            provides technology solutions to more than 300 large private bus partners in India, 5 state transport
+            corporations, and 2 international bus partners.</p>
+        <p style="color: #d9534f; font-weight: bold;">Know more about Abhibus →</p>
+    </div>
+
+
+    <div class="footer">
+        <div class="footer-tables">
+            <div>
+                <h3>Top Bus Routes</h3>
+                <p>Hyderabad to Bangalore Bus</p>
+                <p>Vijayawada to Hyderabad Bus</p>
+                <p>Chennai to Madurai Bus</p>
+                <p>Mumbai to Ahmedabad Bus</p>
+                <p>Delhi to Jaipur Bus</p>
+            </div>
+
+            <div>
+                <h3>Buses From Top Cities</h3>
+                <p>Hyderabad to Vijayawada Bus</p>
+                <p>Bangalore to Hyderabad Bus</p>
+                <p>Chennai to Coimbatore Bus</p>
+                <p>Indore to Bhopal Bus</p>
+                <p>Delhi to Lucknow Bus</p>
+            </div>
+
+            <div>
+                <h3>Top RTC Buses</h3>
+                <p>Hyderabad to Mumbai Bus</p>
+                <p>Bangalore to Chennai Bus</p>
+                <p>Mumbai to Pune Bus</p>
+                <p>Indore to Ahmedabad Bus</p>
+                <p>Udaipur to Jaipur Bus</p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <p>Vijayawada to Bangalore Bus</p>
+                <p>Chennai to Bangalore Bus</p>
+                <p>Mumbai to Hyderabad Bus</p>
+                <p>Ahmedabad to Jaipur Bus</p>
+                <p>Delhi to Shimla Bus</p>
+            </div>
+        </div>
+
+        <hr>
+        <div class="bottom-bg">
+            <p><b>Important Links</b></p>
+            <p style="color: #777; font-size: small;">
+                Home &nbsp;&nbsp; Offers &nbsp;&nbsp; About &nbsp;&nbsp; Contact &nbsp;&nbsp; FAQ's &nbsp;&nbsp; Terms
+                &nbsp;&nbsp; Privacy &nbsp;&nbsp; Responsible Disclosure &nbsp;&nbsp; Operators &nbsp;&nbsp; Routes
+                &nbsp;&nbsp; Careers &nbsp;&nbsp; Our Management &nbsp;&nbsp; Investors Relations
+            </p>
+            <hr>
+
+            <p style="color: #777; font-size: small;">
+                AbhiBus | ixigo | Confirm Tkt &nbsp;&nbsp; ©2025 Le Travenues Technology Ltd. India. All brands are
+                trademarks of their respective owners. <b>·</b> Privacy <b>·</b> Terms of Use <b>·</b> Career <b>·</b>
+                Customer Service &nbsp;&nbsp;
+                <a href="#" class="fa fa-facebook" style="color: #3b5998; margin: 0 5px;"></a>
+                <a href="#" class="fa fa-youtube" style="color: #ff0000; margin: 0 5px;"></a>
+                <a href="#" class="fa fa-instagram" style="color: #E1306C; margin: 0 5px;"></a>
+                <a href="#" class="fa fa-twitter" style="color: #1DA1F2; margin: 0 5px;"></a>
+                <a href="#" class="fa fa-linkedin" style="color: #0077B5; margin: 0 5px;"></a>
+            </p>
+        </div>
+    </div>
+</body>
+
+</html>
